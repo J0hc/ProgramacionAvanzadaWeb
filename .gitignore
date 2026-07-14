@@ -1,0 +1,14 @@
+context_handover.md
+implementation_plan.md
+task.md
+walkthrough.md
+plan.md
+
+# Visual Studio / Rider
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+bin/
+obj/
