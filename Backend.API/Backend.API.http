@@ -4,3 +4,41 @@ GET {{Backend.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+### Crear un paciente (para tener datos de prueba)
+POST http://localhost:5145/api/patients
+Content-Type: application/json
+
+{
+  "name": "Juan Pérez",
+  "identification": "123456789",
+  "phone": "8888-8888",
+  "email": "juan@correo.com"
+}
+
+### Listar pacientes (HU-02)
+GET http://localhost:5145/api/patients
+
+### Crear un doctor (HU-03)
+POST http://localhost:5145/api/doctors
+Content-Type: application/json
+
+{
+  "name": "Dra. Ana Rodríguez",
+  "specialty": "Pediatría"
+}
+
+### Listar doctores
+GET http://localhost:5145/api/doctors
+
+### Crear una cita (HU-04) 
+POST http://localhost:5145/api/appointments
+Content-Type: application/json
+
+{
+  "patientId": 1,
+  "doctorId": 1,
+  "appointmentDate": "2026-08-01T10:00:00"
+}
+
+### Listar citas
+GET http://localhost:5145/api/appointments
