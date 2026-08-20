@@ -1,0 +1,146 @@
+﻿@model SistemaClinica.MVC.Models.Appointments.UpdateAppointmentViewModel
+
+@{
+    ViewData["Title"] = "Editar cita";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Editar cita
+        </h1>
+
+        <p class="text-muted">
+            Modificar la información de la cita
+        </p>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="Edit"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger">
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- PACIENTE -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="PatientId"
+                               class="form-label">
+                        </label>
+
+                        <select asp-for="PatientId"
+                                asp-items="Model.Patients"
+                                class="form-select">
+
+                            <option value="">
+                                -- Seleccione un paciente --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="PatientId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- DOCTOR -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DoctorId"
+                               class="form-label">
+                        </label>
+
+                        <select asp-for="DoctorId"
+                                asp-items="Model.Doctors"
+                                class="form-select">
+
+                            <option value="">
+                                -- Seleccione un doctor --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="DoctorId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- FECHA -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="AppointmentDate"
+                               class="form-label">
+                        </label>
+
+                        <input asp-for="AppointmentDate"
+                               type="datetime-local"
+                               class="form-control" />
+
+                        <span asp-validation-for="AppointmentDate"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4" />
+
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Guardar cambios
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial");
+    }
+}

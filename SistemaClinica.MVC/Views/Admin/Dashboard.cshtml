@@ -1,0 +1,447 @@
+﻿@model SistemaClinica.MVC.Models.Dashboard
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- ======================================== -->
+    <!-- HEADER -->
+    <!-- ======================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">
+                Dashboard
+            </h1>
+
+            <p class="text-muted mb-0">
+                Panel de administración del Sistema Clínica
+            </p>
+        </div>
+
+        <div class="text-end">
+
+            <span class="text-muted">
+                Bienvenido,
+            </span>
+
+            <strong>
+                @Model.UserName
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================== -->
+    <!-- ESTADÍSTICAS -->
+    <!-- ======================================== -->
+
+    <div class="row g-4 mb-4">
+
+        <!-- PACIENTES -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Pacientes
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @Model.TotalPatients
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-1">
+                            👤
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="Patients"
+                       asp-action="Index"
+                       class="btn btn-outline-primary btn-sm mt-3">
+
+                        Ver pacientes
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOCTORES -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Doctores
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @Model.TotalDoctors
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-1">
+                            🩺
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="Doctors"
+                       asp-action="Index"
+                       class="btn btn-outline-primary btn-sm mt-3">
+
+                        Ver doctores
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CITAS -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Citas
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                @Model.TotalAppointments
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-1">
+                            📅
+                        </div>
+
+                    </div>
+
+                    <a asp-controller="Appointments"
+                       asp-action="Index"
+                       class="btn btn-outline-primary btn-sm mt-3">
+
+                        Ver citas
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ROL -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Rol actual
+                            </p>
+
+                            <h5 class="fw-bold mb-0">
+                                @Model.Role
+                            </h5>
+
+                        </div>
+
+                        <div class="fs-1">
+                            🔐
+                        </div>
+
+                    </div>
+
+                    <span class="badge bg-success mt-3">
+                        Sesión activa
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================== -->
+    <!-- ACCESOS RÁPIDOS -->
+    <!-- ======================================== -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-0 pt-4 px-4">
+
+                    <h5 class="fw-bold mb-1">
+                        Administración
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Accesos rápidos al sistema
+                    </p>
+
+                </div>
+
+                <div class="card-body px-4">
+
+                    <div class="row g-3">
+
+                        <!-- PACIENTES -->
+
+                        <div class="col-md-4">
+
+                            <a asp-controller="Patients"
+                               asp-action="Index"
+                               class="text-decoration-none">
+
+                                <div class="border rounded p-4 text-center h-100">
+
+                                    <div class="fs-1 mb-2">
+                                        👤
+                                    </div>
+
+                                    <h6 class="fw-bold">
+                                        Pacientes
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        Gestionar pacientes
+                                    </small>
+
+                                    <a asp-controller="Reports"
+                                       asp-action="Patients"
+                                       class="btn btn-outline-danger"
+                                       target="_blank">
+
+                                        📄 PDF
+
+                                    </a>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- DOCTORES -->
+
+                        <div class="col-md-4">
+
+                            <a asp-controller="Doctors"
+                               asp-action="Index"
+                               class="text-decoration-none">
+
+                                <div class="border rounded p-4 text-center h-100">
+
+                                    <div class="fs-1 mb-2">
+                                        🩺
+                                    </div>
+
+                                    <h6 class="fw-bold">
+                                        Doctores
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        Gestionar doctores
+                                    </small>
+
+                                    <a asp-controller="Reports"
+                                       asp-action="Doctors"
+                                       class="btn btn-outline-danger"
+                                       target="_blank">
+
+                                        📄 PDF
+
+                                    </a>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- CITAS -->
+
+                        <div class="col-md-4">
+
+                            <a asp-controller="Appointments"
+                               asp-action="Index"
+                               class="text-decoration-none">
+
+                                <div class="border rounded p-4 text-center h-100">
+
+                                    <div class="fs-1 mb-2">
+                                        📅
+                                    </div>
+
+                                    <h6 class="fw-bold">
+                                        Citas
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        Gestionar citas
+                                    </small>
+
+                                    <a asp-controller="Reports"
+                                       asp-action="Appointments"
+                                       class="btn btn-outline-danger"
+                                       target="_blank">
+
+                                        📄 PDF
+
+                                    </a>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================== -->
+        <!-- INFORMACIÓN DEL ADMIN -->
+        <!-- ======================================== -->
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-0 pt-4 px-4">
+
+                    <h5 class="fw-bold">
+                        Sesión actual
+                    </h5>
+
+                </div>
+
+                <div class="card-body px-4">
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Usuario
+                        </small>
+
+                        <div class="fw-semibold">
+                            @Model.UserName
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Correo
+                        </small>
+
+                        <div class="fw-semibold">
+                            @Model.Email
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Rol
+                        </small>
+
+                        <div>
+
+                            <span class="badge bg-primary">
+                                @Model.Role
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-outline-danger w-100">
+
+                            Cerrar sesión
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

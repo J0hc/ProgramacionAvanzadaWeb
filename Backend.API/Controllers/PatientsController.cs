@@ -2,11 +2,13 @@ using Backend.Application.DTOs;
 using Backend.Application.Entities;
 using Backend.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Backend.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Administrador")]
 public class PatientsController : ControllerBase
 {
     private readonly IPatientRepository _repo;

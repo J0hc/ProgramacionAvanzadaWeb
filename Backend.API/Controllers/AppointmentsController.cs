@@ -1,12 +1,14 @@
 using Backend.Application.DTOs;
 using Backend.Application.Entities;
 using Backend.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Backend.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Administrador")]
 public class AppointmentsController : ControllerBase
 {
     private readonly IAppointmentRepository _repo;

@@ -1,0 +1,192 @@
+﻿@model IEnumerable<SistemaClinica.MVC.Models.Appointments.AppointmentViewModel>
+
+@{
+    ViewData["Title"] = "Citas";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">
+                Citas médicas
+            </h1>
+
+            <p class="text-muted mb-0">
+                Administración de citas de la clínica
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+
+            + Nueva cita
+
+        </a>
+
+    </div>
+
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <div class="fs-1">
+                        📅
+                    </div>
+
+                    <h5 class="mt-3">
+                        No hay citas registradas
+                    </h5>
+
+                    <p class="text-muted">
+                        Comienza registrando una nueva cita.
+                    </p>
+
+                    <a asp-action="Create"
+                       class="btn btn-primary">
+
+                        Registrar cita
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Paciente
+                                </th>
+
+                                <th>
+                                    Doctor
+                                </th>
+
+                                <th>
+                                    Fecha y hora
+                                </th>
+
+                                <th class="text-end">
+                                    Acciones
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var appointment in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @appointment.Id
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @appointment.PatientName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @appointment.DoctorName
+                                    </td>
+
+                                    <td>
+                                        @appointment.AppointmentDate.ToString(
+                                        "dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td class="text-end">
+
+                                <div class="btn-group">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-sm btn-outline-info">
+
+                                        Ver
+
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-sm btn-outline-warning">
+
+                                        Editar
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-sm btn-outline-danger">
+
+                                        Eliminar
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                                                }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

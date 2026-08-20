@@ -1,0 +1,185 @@
+﻿@model IEnumerable<SistemaClinica.MVC.Models.Doctors.DoctorViewModel>
+
+@{
+    ViewData["Title"] = "Doctores";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">
+                Doctores
+            </h1>
+
+            <p class="text-muted mb-0">
+                Administración de doctores registrados
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+
+            + Nuevo doctor
+
+        </a>
+
+    </div>
+
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <div class="fs-1">
+                        🩺
+                    </div>
+
+                    <h5 class="mt-3">
+                        No hay doctores registrados
+                    </h5>
+
+                    <p class="text-muted">
+                        Comienza registrando el primer doctor.
+                    </p>
+
+                    <a asp-action="Create"
+                       class="btn btn-primary">
+
+                        Registrar doctor
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Nombre
+                                </th>
+
+                                <th>
+                                    Especialidad
+                                </th>
+
+                                <th class="text-end">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var doctor in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @doctor.Id
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @doctor.Name
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @doctor.Specialty
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        <div class="btn-group">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@doctor.Id"
+                                               class="btn btn-sm btn-outline-info">
+
+                                                Ver
+
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@doctor.Id"
+                                               class="btn btn-sm btn-outline-warning">
+
+                                                Editar
+
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@doctor.Id"
+                                               class="btn btn-sm btn-outline-danger">
+
+                                                Eliminar
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

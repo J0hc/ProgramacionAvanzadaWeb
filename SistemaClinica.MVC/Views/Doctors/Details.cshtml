@@ -1,0 +1,95 @@
+﻿@model SistemaClinica.MVC.Models.Doctors.DoctorViewModel
+
+@{
+    ViewData["Title"] = "Detalles del doctor";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Detalles del doctor
+        </h1>
+
+        <p class="text-muted">
+            Información del doctor
+        </p>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">
+                        ID
+                    </small>
+
+                    <div class="fw-semibold fs-5">
+                        @Model.Id
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">
+                        Nombre
+                    </small>
+
+                    <div class="fw-semibold fs-5">
+                        @Model.Name
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">
+                        Especialidad
+                    </small>
+
+                    <div class="fw-semibold fs-5">
+                        @Model.Specialty
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="my-4" />
+
+
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+
+                    Editar
+
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Volver
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
