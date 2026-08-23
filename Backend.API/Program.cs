@@ -1,14 +1,13 @@
+ï»¿using System.Text;
+using Backend.API.Middleware;
 using Backend.Application.Interfaces;
 using Backend.Infrastructure.Data;
+using Backend.Infrastructure.Identity;
 using Backend.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Backend.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity;
-using Backend.Infrastructure.Identity;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,16 +52,12 @@ builder.Services.AddCors(options =>
 });
 
 // ========================================
-// CONTROLLERS
-// ========================================
-
-// ========================================
 // JWT AUTHENTICATION
 // ========================================
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException(
-        "Jwt:Key no está configurado.");
+        "Jwt:Key no esta configurado.");
 
 var jwtIssuer = builder.Configuration["Jwt:Issuer"];
 var jwtAudience = builder.Configuration["Jwt:Audience"];
@@ -95,20 +90,29 @@ builder.Services
         };
     });
 
-
 builder.Services.AddControllers();
 
 var app = builder.Build();
-
 
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
-    var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
-    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+    var logger = services.GetRequiredService<ILogger<Program>>();
 
-    await IdentitySeeder.SeedAsync(userManager, roleManager);
+    try
+    {
+        var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+
+        await IdentitySeeder.SeedAsync(userManager, roleManager);
+    }
+    catch (Exception ex)
+    {
+        // Log the error and continue. This avoids crashing the app at startup when the
+        // database is not available (e.g. localdb not running or DB not created yet).
+        logger.LogError(ex, "Error seeding identity data. The application will continue starting, but identity features may not work until the database is available.");
+    }
 }
 
 if (app.Environment.IsDevelopment())
@@ -119,10 +123,12 @@ if (app.Environment.IsDevelopment())
     app.UseCors("DevCors");
 }
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 app.UseHttpsRedirection();
 
 // ========================================
-// AUTENTICACIÓN Y AUTORIZACIÓN
+// AUTENTICACION Y AUTORIZACION
 // ========================================
 
 app.UseAuthentication();

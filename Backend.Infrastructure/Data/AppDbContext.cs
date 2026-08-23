@@ -80,6 +80,9 @@ public class AppDbContext : IdentityDbContext
             b.Property(a => a.AppointmentDate)
                 .IsRequired();
 
+            b.HasIndex(a => new { a.DoctorId, a.AppointmentDate })
+                .IsUnique();
+
             b.HasOne(a => a.Patient)
                 .WithMany()
                 .HasForeignKey(a => a.PatientId)
