@@ -11,6 +11,9 @@ namespace Backend.API.Controllers;
 [Authorize(Roles = "Administrador")]
 public class AppointmentsController : ControllerBase
 {
+    private const string PastDateMessage = "La fecha y hora de la cita debe ser futura.";
+    private const string DoctorConflictMessage = "El doctor ya tiene una cita programada para esa fecha y hora.";
+
     private readonly IAppointmentRepository _repo;
     private readonly IPatientRepository _patientRepo;
     private readonly IDoctorRepository _doctorRepo;
@@ -53,6 +56,9 @@ public class AppointmentsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<AppointmentDto>> Create([FromBody] CreateAppointmentDto input)
     {
+        if (IsPastOrCurrentDate(input.AppointmentDate))
+            return BadRequest(new { message = PastDateMessage });
+
         var patient = await _patientRepo.GetByIdAsync(input.PatientId);
         if (patient is null)
             return BadRequest(new { message = "El paciente seleccionado no existe" });
@@ -60,6 +66,9 @@ public class AppointmentsController : ControllerBase
         var doctor = await _doctorRepo.GetByIdAsync(input.DoctorId);
         if (doctor is null)
             return BadRequest(new { message = "El doctor seleccionado no existe" });
+
+        if (await _repo.ExistsConflictAsync(input.DoctorId, input.AppointmentDate))
+            return BadRequest(new { message = DoctorConflictMessage });
 
         var entity = new Appointment
         {
@@ -81,6 +90,9 @@ public class AppointmentsController : ControllerBase
         var existing = await _repo.GetByIdAsync(id);
         if (existing is null) return NotFound(new { message = "Cita no encontrada" });
 
+        if (IsPastOrCurrentDate(input.AppointmentDate))
+            return BadRequest(new { message = PastDateMessage });
+
         var patient = await _patientRepo.GetByIdAsync(input.PatientId);
         if (patient is null)
             return BadRequest(new { message = "El paciente seleccionado no existe" });
@@ -89,6 +101,9 @@ public class AppointmentsController : ControllerBase
         if (doctor is null)
             return BadRequest(new { message = "El doctor seleccionado no existe" });
 
+        if (await _repo.ExistsConflictAsync(input.DoctorId, input.AppointmentDate, id))
+            return BadRequest(new { message = DoctorConflictMessage });
+
         existing.PatientId = input.PatientId;
         existing.DoctorId = input.DoctorId;
         existing.AppointmentDate = input.AppointmentDate;
@@ -96,6 +111,11 @@ public class AppointmentsController : ControllerBase
         await _repo.UpdateAsync(existing);
 
         return NoContent();
+    }
+
+    private static bool IsPastOrCurrentDate(DateTime appointmentDate)
+    {
+        return appointmentDate <= DateTime.Now;
     }
 
     [HttpDelete("{id:int}")]

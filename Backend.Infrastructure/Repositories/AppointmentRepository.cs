@@ -29,6 +29,17 @@ public class AppointmentRepository : IAppointmentRepository
         await _db.SaveChangesAsync();
     }
 
+    public async Task<bool> ExistsConflictAsync(
+        int doctorId,
+        DateTime appointmentDate,
+        int? excludeAppointmentId = null)
+    {
+        return await _db.Appointments.AnyAsync(a =>
+            a.DoctorId == doctorId &&
+            a.AppointmentDate == appointmentDate &&
+            (!excludeAppointmentId.HasValue || a.Id != excludeAppointmentId.Value));
+    }
+
     public async Task<IEnumerable<Appointment>> GetAllAsync()
     {
         return await _db.Appointments
